@@ -11,6 +11,29 @@ html[dir="rtl"] {
   text-align: right;
 }
 
+/* RTL-aware animations */
+@keyframes slideInFromEnd {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+html[dir="rtl"] .animate-slideInRight {
+  animation: slideInFromEnd 0.5s ease-out;
+}
+
+/* RTL Toast positioning override */
+html[dir="rtl"] .toast {
+  right: auto;
+  left: 1rem;
+  inset-inline-end: 1rem;
+}
+
 /* Root Variables - Modern Professional Theme */
 :root {
   --primary: #0066cc;
@@ -349,7 +372,8 @@ html[dir="rtl"] {
    STUNNING TOAST NOTIFICATIONS
    ======================================== */
 .toast {
-  @apply fixed top-4 right-4 z-50 rounded-2xl shadow-2xl p-5 max-w-sm;
+  @apply fixed top-4 z-50 rounded-2xl shadow-2xl p-5 max-w-sm;
+  inset-inline-end: 1rem;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.3);

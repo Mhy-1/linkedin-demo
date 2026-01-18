@@ -30,29 +30,29 @@ const Settings = () => {
   }, []);
 
   const systemInfo = [
-    { label: 'Frontend Port', value: window.location.port || '5175', icon: <Globe size={20} /> },
-    { label: 'Backend URL', value: config.staticUrl, icon: <Database size={20} /> },
-    { label: 'AI Model', value: 'Gemini 2.0-flash', icon: <Zap size={20} /> },
-    { label: 'Database', value: 'SQLite (Local)', icon: <Database size={20} /> }
+    { label: 'منفذ الواجهة', value: window.location.port || '5175', icon: <Globe size={20} /> },
+    { label: 'رابط الخادم', value: config.staticUrl, icon: <Database size={20} /> },
+    { label: 'نموذج الذكاء الاصطناعي', value: 'Gemini 2.0-flash', icon: <Zap size={20} /> },
+    { label: 'قاعدة البيانات', value: 'SQLite (Local)', icon: <Database size={20} /> }
   ];
 
   const handleSavePrompts = () => {
     if (SettingsService.savePrompts(prompts)) {
       console.log('✅ Prompts saved to localStorage');
       console.log('📦 localStorage data:', localStorage.getItem('linkedin_post_generator_settings'));
-      setSaveMessage('✅ Prompts saved successfully! (Check browser console for details)');
+      setSaveMessage('✅ تم حفظ القوالب بنجاح!');
       setTimeout(() => setSaveMessage(''), 5000);
     } else {
-      setSaveMessage('❌ Failed to save prompts');
+      setSaveMessage('❌ فشل في حفظ القوالب');
     }
   };
 
   const handleResetPrompts = () => {
-    if (window.confirm('Reset all prompts to default? This cannot be undone.')) {
+    if (window.confirm('إعادة تعيين جميع القوالب للافتراضي؟ لا يمكن التراجع عن هذا الإجراء.')) {
       const defaultPrompts = SettingsService.getDefaultPrompts();
       setPrompts(defaultPrompts);
       SettingsService.savePrompts(defaultPrompts);
-      setSaveMessage('Prompts reset to default');
+      setSaveMessage('تم إعادة تعيين القوالب للافتراضي');
       setTimeout(() => setSaveMessage(''), 3000);
     }
   };
@@ -61,26 +61,26 @@ const Settings = () => {
     if (SettingsService.savePreferences(preferences)) {
       console.log('✅ Preferences saved to localStorage');
       console.log('📦 localStorage data:', localStorage.getItem('linkedin_post_generator_settings'));
-      setSaveMessage('✅ Preferences saved successfully! They will persist across page refreshes.');
+      setSaveMessage('✅ تم حفظ التفضيلات بنجاح! ستبقى محفوظة عند تحديث الصفحة.');
       setTimeout(() => setSaveMessage(''), 5000);
     } else {
-      setSaveMessage('❌ Failed to save preferences');
+      setSaveMessage('❌ فشل في حفظ التفضيلات');
     }
   };
 
   const handleResetPreferences = () => {
-    if (window.confirm('Reset all preferences to default?')) {
+    if (window.confirm('إعادة تعيين جميع التفضيلات للافتراضي؟')) {
       const defaultPrefs = SettingsService.getDefaultPreferences();
       setPreferences(defaultPrefs);
       SettingsService.savePreferences(defaultPrefs);
-      setSaveMessage('Preferences reset to default');
+      setSaveMessage('تم إعادة تعيين التفضيلات للافتراضي');
       setTimeout(() => setSaveMessage(''), 3000);
     }
   };
 
   const handleExportSettings = () => {
     SettingsService.exportSettings();
-    setSaveMessage('Settings exported successfully!');
+    setSaveMessage('تم تصدير الإعدادات بنجاح!');
     setTimeout(() => setSaveMessage(''), 3000);
   };
 
@@ -91,11 +91,11 @@ const Settings = () => {
         .then((settings) => {
           setPrompts(settings.prompts);
           setPreferences(settings.preferences);
-          setSaveMessage('Settings imported successfully!');
+          setSaveMessage('تم استيراد الإعدادات بنجاح!');
           setTimeout(() => setSaveMessage(''), 3000);
         })
         .catch((error) => {
-          setSaveMessage('Failed to import settings: ' + error.message);
+          setSaveMessage('فشل في استيراد الإعدادات: ' + error.message);
           setTimeout(() => setSaveMessage(''), 5000);
         });
     }
@@ -107,11 +107,11 @@ const Settings = () => {
       <div className="text-center">
         <h1 className="text-4xl md:text-5xl font-bold mb-3">
           <span className="bg-gradient-to-r from-blue-600 via-cyan-600 to-blue-600 bg-clip-text text-transparent">
-            Settings
+            الإعدادات
           </span>
         </h1>
         <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-          Customize prompts, preferences, and view system information
+          تخصيص القوالب والتفضيلات وعرض معلومات النظام
         </p>
       </div>
 
@@ -138,7 +138,7 @@ const Settings = () => {
             style={activeTab === 'prompts' ? { background: 'linear-gradient(135deg, #0066cc 0%, #00b4d8 100%)' } : {}}
           >
             <FileText size={20} />
-            Prompt Templates
+            قوالب التوليد
           </button>
           <button
             onClick={() => setActiveTab('preferences')}
@@ -150,7 +150,7 @@ const Settings = () => {
             style={activeTab === 'preferences' ? { background: 'linear-gradient(135deg, #0066cc 0%, #00b4d8 100%)' } : {}}
           >
             <SettingsIcon size={20} />
-            Personal Preferences
+            التفضيلات الشخصية
           </button>
           <button
             onClick={() => setActiveTab('system')}
@@ -162,7 +162,7 @@ const Settings = () => {
             style={activeTab === 'system' ? { background: 'linear-gradient(135deg, #0066cc 0%, #00b4d8 100%)' } : {}}
           >
             <Database size={20} />
-            System Info
+            معلومات النظام
           </button>
         </nav>
       </div>
@@ -173,58 +173,58 @@ const Settings = () => {
           <Card>
             <div className="space-y-6">
               <div>
-                <h2 className="text-xl font-semibold text-gray-900 mb-2">Customize AI Prompts</h2>
+                <h2 className="text-xl font-semibold text-gray-900 mb-2">تخصيص قوالب الذكاء الاصطناعي</h2>
                 <p className="text-sm text-gray-600">
-                  Edit the prompts used by the AI to generate and improve your LinkedIn posts.
-                  Use placeholders like {'{title}'}, {'{topics}'}, {'{tone}'}, {'{content}'}, etc.
+                  عدّل القوالب المستخدمة لتوليد وتحسين منشورات لينكد إن.
+                  استخدم المتغيرات مثل {'{title}'}, {'{topics}'}, {'{tone}'}, {'{content}'}, إلخ.
                 </p>
               </div>
 
               {/* Generation Prompt */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Main Generation Prompt
+                  قالب التوليد الرئيسي
                 </label>
                 <textarea
                   value={prompts.generation}
                   onChange={(e) => setPrompts({ ...prompts, generation: e.target.value })}
                   className="w-full h-64 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono text-sm"
-                  placeholder="Enter the main prompt for post generation..."
+                  placeholder="أدخل القالب الرئيسي لتوليد المنشورات..."
                 />
                 <p className="text-xs text-gray-500 mt-1">
-                  This prompt is used when generating new LinkedIn posts
+                  يُستخدم هذا القالب عند إنشاء منشورات لينكد إن جديدة
                 </p>
               </div>
 
               {/* Refinement Prompt */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Content Improvement Prompt
+                  قالب تحسين المحتوى
                 </label>
                 <textarea
                   value={prompts.refinement}
                   onChange={(e) => setPrompts({ ...prompts, refinement: e.target.value })}
                   className="w-full h-48 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono text-sm"
-                  placeholder="Enter the prompt for refining posts..."
+                  placeholder="أدخل القالب لتحسين المنشورات..."
                 />
                 <p className="text-xs text-gray-500 mt-1">
-                  This prompt is used when clicking &quot;Improve Content&quot; with feedback
+                  يُستخدم هذا القالب عند النقر على &quot;تحسين المحتوى&quot; مع الملاحظات
                 </p>
               </div>
 
               {/* Hashtag Prompt */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Hashtag Generation Prompt
+                  قالب توليد الهاشتاقات
                 </label>
                 <textarea
                   value={prompts.hashtags}
                   onChange={(e) => setPrompts({ ...prompts, hashtags: e.target.value })}
                   className="w-full h-40 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono text-sm"
-                  placeholder="Enter the prompt for generating hashtags..."
+                  placeholder="أدخل القالب لتوليد الهاشتاقات..."
                 />
                 <p className="text-xs text-gray-500 mt-1">
-                  This prompt is used to generate relevant LinkedIn hashtags
+                  يُستخدم هذا القالب لتوليد هاشتاقات لينكد إن المناسبة
                 </p>
               </div>
 
@@ -232,31 +232,31 @@ const Settings = () => {
               <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-5 border-2 border-purple-200">
                 <label className="block text-sm font-medium text-purple-900 mb-2 flex items-center gap-2">
                   <span className="text-2xl">🎨</span>
-                  Image Generation Prompt (NEW!)
+                  قالب توليد الصور (جديد!)
                 </label>
                 <p className="text-sm text-purple-800 mb-3">
-                  Generate AI image prompts for Nano Banana, Midjourney, or DALL-E to create professional visuals for your LinkedIn posts.
+                  أنشئ وصفات صور للذكاء الاصطناعي لإنشاء صور احترافية لمنشورات لينكد إن.
                 </p>
                 <textarea
                   value={prompts.imagePrompts || ''}
                   onChange={(e) => setPrompts({ ...prompts, imagePrompts: e.target.value })}
                   className="w-full h-48 px-3 py-2 border-2 border-purple-200 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent font-mono text-sm"
-                  placeholder="Enter the prompt for generating image prompts..."
+                  placeholder="أدخل القالب لتوليد وصفات الصور..."
                 />
                 <p className="text-xs text-purple-700 mt-2 font-medium">
-                  💡 Tip: This generates copy-paste ready prompts for AI image tools like Nano Banana
+                  💡 نصيحة: يُنشئ هذا وصفات جاهزة للنسخ لأدوات الصور بالذكاء الاصطناعي
                 </p>
               </div>
 
               {/* Action Buttons */}
               <div className="flex gap-3 pt-4 border-t border-gray-200">
                 <Button onClick={handleSavePrompts} variant="primary">
-                  <Save size={16} className="ml-2" />
-                  Save Prompts
+                  <Save size={16} className="me-2" />
+                  حفظ القوالب
                 </Button>
                 <Button onClick={handleResetPrompts} variant="outline">
-                  <RotateCcw size={16} className="ml-2" />
-                  Reset to Default
+                  <RotateCcw size={16} className="me-2" />
+                  إعادة للافتراضي
                 </Button>
               </div>
             </div>
@@ -270,9 +270,9 @@ const Settings = () => {
           <Card>
             <div className="space-y-6">
               <div>
-                <h2 className="text-xl font-semibold text-gray-900 mb-2">Personal Preferences</h2>
+                <h2 className="text-xl font-semibold text-gray-900 mb-2">التفضيلات الشخصية</h2>
                 <p className="text-sm text-gray-600">
-                  Set your default preferences to speed up post creation
+                  حدد تفضيلاتك الافتراضية لتسريع إنشاء المنشورات
                 </p>
               </div>
 
@@ -280,76 +280,76 @@ const Settings = () => {
                 {/* Default Language */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Default Language
+                    اللغة الافتراضية
                   </label>
                   <select
                     value={preferences.language}
                     onChange={(e) => setPreferences({ ...preferences, language: e.target.value })}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
                   >
-                    <option value="english">English</option>
-                    <option value="arabic">Arabic</option>
-                    <option value="mixed">Mixed (Arabic + English)</option>
+                    <option value="english">إنجليزي</option>
+                    <option value="arabic">عربي</option>
+                    <option value="mixed">مختلط (عربي + إنجليزي)</option>
                   </select>
                 </div>
 
                 {/* Default Tone */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Default Tone
+                    النبرة الافتراضية
                   </label>
                   <select
                     value={preferences.tone}
                     onChange={(e) => setPreferences({ ...preferences, tone: e.target.value })}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
                   >
-                    <option value="professional">Professional</option>
-                    <option value="friendly">Friendly</option>
-                    <option value="motivational">Motivational</option>
-                    <option value="educational">Educational</option>
-                    <option value="storytelling">Storytelling</option>
-                    <option value="thought_leadership">Thought Leadership</option>
-                    <option value="conversational">Conversational</option>
+                    <option value="professional">احترافي</option>
+                    <option value="friendly">ودي</option>
+                    <option value="motivational">تحفيزي</option>
+                    <option value="educational">تعليمي</option>
+                    <option value="storytelling">قصصي</option>
+                    <option value="thought_leadership">قيادة فكرية</option>
+                    <option value="conversational">محادثاتي</option>
                   </select>
                 </div>
 
                 {/* Default Length */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Default Post Length
+                    طول المنشور الافتراضي
                   </label>
                   <select
                     value={preferences.lengthType}
                     onChange={(e) => setPreferences({ ...preferences, lengthType: e.target.value })}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
                   >
-                    <option value="short">Short (100-200 words)</option>
-                    <option value="medium">Medium (200-400 words)</option>
-                    <option value="long">Long (400-600 words)</option>
+                    <option value="short">قصير (100-200 كلمة)</option>
+                    <option value="medium">متوسط (200-400 كلمة)</option>
+                    <option value="long">طويل (400-600 كلمة)</option>
                   </select>
                 </div>
 
                 {/* Emoji Usage */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Emoji Usage
+                    استخدام الإيموجي
                   </label>
                   <select
                     value={preferences.emojiUsage}
                     onChange={(e) => setPreferences({ ...preferences, emojiUsage: e.target.value })}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
                   >
-                    <option value="none">None</option>
-                    <option value="light">Light (1-2 emojis)</option>
-                    <option value="moderate">Moderate (3-5 emojis)</option>
-                    <option value="heavy">Heavy (6+ emojis)</option>
+                    <option value="none">بدون</option>
+                    <option value="light">خفيف (1-2 إيموجي)</option>
+                    <option value="moderate">متوسط (3-5 إيموجي)</option>
+                    <option value="heavy">كثير (6+ إيموجي)</option>
                   </select>
                 </div>
 
                 {/* Hashtag Count */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Preferred Hashtag Count
+                    عدد الهاشتاقات المفضل
                   </label>
                   <input
                     type="number"
@@ -364,16 +364,16 @@ const Settings = () => {
                 {/* CTA Style */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Call-to-Action Style
+                    أسلوب دعوة التفاعل
                   </label>
                   <select
                     value={preferences.ctaStyle}
                     onChange={(e) => setPreferences({ ...preferences, ctaStyle: e.target.value })}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
                   >
-                    <option value="question">Question</option>
-                    <option value="action">Action</option>
-                    <option value="discussion">Discussion</option>
+                    <option value="question">سؤال</option>
+                    <option value="action">إجراء</option>
+                    <option value="discussion">نقاش</option>
                   </select>
                 </div>
               </div>
@@ -381,28 +381,28 @@ const Settings = () => {
               {/* Favorite Topics */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Favorite Topics / Keywords
+                  المواضيع والكلمات المفتاحية المفضلة
                 </label>
                 <textarea
                   value={preferences.favoriteTopics}
                   onChange={(e) => setPreferences({ ...preferences, favoriteTopics: e.target.value })}
                   className="w-full h-24 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                  placeholder="SAP S/4HANA, ERP, Project Management, Software Development, Leadership..."
+                  placeholder="SAP S/4HANA، ERP، إدارة المشاريع، تطوير البرمجيات، القيادة..."
                 />
                 <p className="text-xs text-gray-500 mt-1">
-                  Comma-separated list of topics you frequently write about. These can be quickly inserted when creating posts.
+                  قائمة بالمواضيع التي تكتب عنها بشكل متكرر، مفصولة بفواصل. يمكن إدراجها بسرعة عند إنشاء المنشورات.
                 </p>
               </div>
 
               {/* Action Buttons */}
               <div className="flex gap-3 pt-4 border-t border-gray-200">
                 <Button onClick={handleSavePreferences} variant="primary">
-                  <Save size={16} className="ml-2" />
-                  Save Preferences
+                  <Save size={16} className="me-2" />
+                  حفظ التفضيلات
                 </Button>
                 <Button onClick={handleResetPreferences} variant="outline">
-                  <RotateCcw size={16} className="ml-2" />
-                  Reset to Default
+                  <RotateCcw size={16} className="me-2" />
+                  إعادة للافتراضي
                 </Button>
               </div>
             </div>
@@ -417,15 +417,15 @@ const Settings = () => {
             {/* System Information */}
             <Card>
               <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center">
-                <SettingsIcon size={24} className="mr-2 text-blue-600" />
-                System Information
+                <SettingsIcon size={24} className="me-2 text-blue-600" />
+                معلومات النظام
               </h2>
 
               <div className="space-y-4">
                 {systemInfo.map((item, index) => (
                   <div key={index} className="flex items-center justify-between py-2">
                     <div className="flex items-center">
-                      <div className="text-blue-600 mr-3">
+                      <div className="text-blue-600 me-3">
                         {item.icon}
                       </div>
                       <span className="text-gray-700 font-medium">{item.label}</span>
@@ -439,9 +439,9 @@ const Settings = () => {
 
               <div className="mt-6 pt-4 border-t border-gray-200">
                 <div className="text-sm text-gray-500">
-                  <p><strong>Version:</strong> 1.0.0</p>
-                  <p><strong>Last Updated:</strong> {new Date().toLocaleDateString()}</p>
-                  <p><strong>Build:</strong> Development</p>
+                  <p><strong>الإصدار:</strong> 1.0.0</p>
+                  <p><strong>آخر تحديث:</strong> {new Date().toLocaleDateString('ar-SA')}</p>
+                  <p><strong>البناء:</strong> تجريبي</p>
                 </div>
               </div>
             </Card>
@@ -449,30 +449,30 @@ const Settings = () => {
             {/* Import/Export */}
             <Card>
               <h2 className="text-xl font-semibold text-gray-900 mb-4">
-                Backup & Restore
+                النسخ الاحتياطي والاستعادة
               </h2>
 
               <div className="space-y-4">
                 <div className="bg-blue-50 rounded-lg p-4">
-                  <h3 className="text-sm font-medium text-blue-900 mb-2">Export Settings</h3>
+                  <h3 className="text-sm font-medium text-blue-900 mb-2">تصدير الإعدادات</h3>
                   <p className="text-sm text-blue-800 mb-3">
-                    Download your custom prompts and preferences as a JSON file for backup or sharing.
+                    حمّل القوالب والتفضيلات المخصصة كملف JSON للنسخ الاحتياطي أو المشاركة.
                   </p>
                   <Button onClick={handleExportSettings} variant="outline" size="small">
-                    <Download size={16} className="ml-2" />
-                    Export Settings
+                    <Download size={16} className="me-2" />
+                    تصدير الإعدادات
                   </Button>
                 </div>
 
                 <div className="bg-green-50 rounded-lg p-4">
-                  <h3 className="text-sm font-medium text-green-900 mb-2">Import Settings</h3>
+                  <h3 className="text-sm font-medium text-green-900 mb-2">استيراد الإعدادات</h3>
                   <p className="text-sm text-green-800 mb-3">
-                    Restore your settings from a previously exported JSON file.
+                    استعد إعداداتك من ملف JSON تم تصديره مسبقاً.
                   </p>
                   <label className="cursor-pointer">
                     <Button variant="outline" size="small" as="span">
-                      <Upload size={16} className="ml-2" />
-                      Import Settings
+                      <Upload size={16} className="me-2" />
+                      استيراد الإعدادات
                     </Button>
                     <input
                       type="file"
@@ -489,41 +489,41 @@ const Settings = () => {
           {/* Quick Actions */}
           <Card>
             <h2 className="text-xl font-semibold text-gray-900 mb-4">
-              Quick Actions
+              إجراءات سريعة
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <button
                 onClick={() => window.open(`${config.staticUrl}/health`, '_blank')}
-                className="p-4 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-left"
+                className="p-4 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-start"
               >
                 <div className="text-blue-600 mb-2">
                   <Database size={24} />
                 </div>
-                <h3 className="font-medium text-gray-900">Check Backend Health</h3>
-                <p className="text-sm text-gray-600">Verify backend server status</p>
+                <h3 className="font-medium text-gray-900">فحص حالة الخادم</h3>
+                <p className="text-sm text-gray-600">التحقق من حالة الخادم الخلفي</p>
               </button>
 
               <button
                 onClick={() => window.open(`${config.staticUrl}/api`, '_blank')}
-                className="p-4 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-left"
+                className="p-4 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-start"
               >
                 <div className="text-green-600 mb-2">
                   <Zap size={24} />
                 </div>
-                <h3 className="font-medium text-gray-900">API Documentation</h3>
-                <p className="text-sm text-gray-600">View available API endpoints</p>
+                <h3 className="font-medium text-gray-900">توثيق API</h3>
+                <p className="text-sm text-gray-600">عرض نقاط نهاية API المتاحة</p>
               </button>
 
               <button
                 onClick={() => window.location.reload()}
-                className="p-4 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-left"
+                className="p-4 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-start"
               >
                 <div className="text-purple-600 mb-2">
                   <SettingsIcon size={24} />
                 </div>
-                <h3 className="font-medium text-gray-900">Refresh Application</h3>
-                <p className="text-sm text-gray-600">Reload the entire application</p>
+                <h3 className="font-medium text-gray-900">تحديث التطبيق</h3>
+                <p className="text-sm text-gray-600">إعادة تحميل التطبيق بالكامل</p>
               </button>
             </div>
           </Card>

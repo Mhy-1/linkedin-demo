@@ -28,10 +28,10 @@ const PostPreview = ({
   const [showImageModal, setShowImageModal] = useState(false);
 
   const getCharacterStatus = (count) => {
-    if (count < 1300) return { color: 'text-yellow-600', message: 'Too short' };
-    if (count <= 2000) return { color: 'text-green-600', message: 'Perfect for LinkedIn' };
-    if (count <= 3000) return { color: 'text-yellow-600', message: 'A bit long' };
-    return { color: 'text-red-600', message: 'Too long - may be cut off' };
+    if (count < 1300) return { color: 'text-yellow-600', message: 'قصير جداً' };
+    if (count <= 2000) return { color: 'text-green-600', message: 'مثالي للينكد إن' };
+    if (count <= 3000) return { color: 'text-yellow-600', message: 'طويل قليلاً' };
+    return { color: 'text-red-600', message: 'طويل جداً - قد يتم اقتطاعه' };
   };
 
   const characterCount = content?.length || 0;
@@ -40,7 +40,7 @@ const PostPreview = ({
   const handleCopyToClipboard = () => {
     const fullText = `${content}\n\n${hashtags.join(' ')}`;
     navigator.clipboard.writeText(fullText).then(() => {
-      setToast({ isVisible: true, message: 'Post copied to clipboard!', type: 'success' });
+      setToast({ isVisible: true, message: 'تم نسخ المنشور!', type: 'success' });
     });
   };
 
@@ -57,7 +57,7 @@ const PostPreview = ({
 
   const handleFeedbackSubmit = async () => {
     if (!feedback.trim()) {
-      setToast({ isVisible: true, message: 'Please write your feedback', type: 'warning' });
+      setToast({ isVisible: true, message: 'الرجاء كتابة ملاحظاتك', type: 'warning' });
       return;
     }
 
@@ -67,10 +67,10 @@ const PostPreview = ({
         await onFeedback(feedback);
         setFeedback('');
         setShowFeedback(false);
-        setToast({ isVisible: true, message: 'Post improved successfully!', type: 'success' });
+        setToast({ isVisible: true, message: 'تم تحسين المنشور بنجاح!', type: 'success' });
       }
     } catch (error) {
-      setToast({ isVisible: true, message: 'Failed to regenerate content: ' + error.message, type: 'error' });
+      setToast({ isVisible: true, message: 'فشل في تحسين المحتوى: ' + error.message, type: 'error' });
     } finally {
       setFeedbackLoading(false);
     }
@@ -78,7 +78,7 @@ const PostPreview = ({
 
   const handleGenerateImagePrompts = async () => {
     if (!content) {
-      setToast({ isVisible: true, message: 'No post content to generate images for', type: 'warning' });
+      setToast({ isVisible: true, message: 'لا يوجد محتوى لإنشاء صور له', type: 'warning' });
       return;
     }
 
@@ -95,13 +95,13 @@ const PostPreview = ({
 
         if (promptTexts.length > 0) {
           setImagePrompts(promptTexts);
-          setToast({ isVisible: true, message: 'Image prompts generated!', type: 'success' });
+          setToast({ isVisible: true, message: 'تم إنشاء وصف الصور!', type: 'success' });
         } else {
-          setToast({ isVisible: true, message: 'No prompts found in response', type: 'warning' });
+          setToast({ isVisible: true, message: 'لم يتم العثور على وصف للصور', type: 'warning' });
         }
       }
     } catch (error) {
-      setToast({ isVisible: true, message: 'Failed to generate image prompts: ' + error.message, type: 'error' });
+      setToast({ isVisible: true, message: 'فشل في إنشاء وصف الصور: ' + error.message, type: 'error' });
     } finally {
       setImagePromptsLoading(false);
     }
@@ -109,12 +109,12 @@ const PostPreview = ({
 
   const handleGenerateImage = async () => {
     if (!content) {
-      setToast({ isVisible: true, message: 'No post content to generate image for', type: 'warning' });
+      setToast({ isVisible: true, message: 'لا يوجد محتوى لإنشاء صورة له', type: 'warning' });
       return;
     }
 
     if (!imageServiceAvailable) {
-      setToast({ isVisible: true, message: 'Image generation service not configured (HF_TOKEN required)', type: 'warning' });
+      setToast({ isVisible: true, message: 'خدمة إنشاء الصور غير مُهيأة (يتطلب HF_TOKEN)', type: 'warning' });
       return;
     }
 
@@ -126,10 +126,10 @@ const PostPreview = ({
 
       if (response.success && response.data.imagePath) {
         setGeneratedImage(response.data.imagePath);
-        setToast({ isVisible: true, message: 'Image generated successfully!', type: 'success' });
+        setToast({ isVisible: true, message: 'تم إنشاء الصورة بنجاح!', type: 'success' });
       }
     } catch (error) {
-      setToast({ isVisible: true, message: 'Failed to generate image: ' + error.message, type: 'error' });
+      setToast({ isVisible: true, message: 'فشل في إنشاء الصورة: ' + error.message, type: 'error' });
     } finally {
       setImageGenerating(false);
     }
@@ -142,7 +142,7 @@ const PostPreview = ({
     link.href = getStaticUrl(generatedImage);
     link.download = generatedImage.split('/').pop();
     link.click();
-    setToast({ isVisible: true, message: 'Image downloaded!', type: 'success' });
+    setToast({ isVisible: true, message: 'تم تحميل الصورة!', type: 'success' });
   };
 
   // Check if image generation service is available
@@ -167,8 +167,8 @@ const PostPreview = ({
           <div className="inline-block p-4 sm:p-6 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl mb-4">
             <MessageSquare size={40} className="text-blue-400 sm:w-14 sm:h-14" />
           </div>
-          <h3 className="text-base sm:text-lg font-semibold text-gray-700 mb-2">No Preview Yet</h3>
-          <p className="text-sm sm:text-base text-gray-500 px-4">Fill out the form and generate your post to see the preview here</p>
+          <h3 className="text-base sm:text-lg font-semibold text-gray-700 mb-2">لا توجد معاينة بعد</h3>
+          <p className="text-sm sm:text-base text-gray-500 px-4">قم بملء النموذج وتوليد المنشور لرؤية المعاينة هنا</p>
         </div>
       </Card>
     );
@@ -194,9 +194,9 @@ const PostPreview = ({
                     U
                   </div>
                 </div>
-                <div className="mr-3 sm:mr-4">
-                  <div className="font-bold text-gray-900 text-sm sm:text-base">Your Name</div>
-                  <div className="text-xs sm:text-sm text-gray-600">Content Creator</div>
+                <div className="me-3 sm:me-4">
+                  <div className="font-bold text-gray-900 text-sm sm:text-base">اسمك</div>
+                  <div className="text-xs sm:text-sm text-gray-600">صانع محتوى</div>
                 </div>
               </div>
 
@@ -225,13 +225,13 @@ const PostPreview = ({
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
                 <span className="text-xs sm:text-sm text-gray-700">
-                  <span className="font-semibold text-blue-600">{wordCount}</span> words
+                  <span className="font-semibold text-blue-600">{wordCount}</span> كلمة
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-cyan-500 rounded-full"></div>
                 <span className={`text-xs sm:text-sm ${charStatus.color} font-medium`}>
-                  <span className="font-semibold">{characterCount}</span> chars - {charStatus.message}
+                  <span className="font-semibold">{characterCount}</span> حرف - {charStatus.message}
                 </span>
               </div>
             </div>
@@ -247,8 +247,8 @@ const PostPreview = ({
               variant="primary"
               className="flex-1 sm:flex-none min-w-[140px]"
             >
-              <Copy size={16} className="mr-2" />
-              Copy Post
+              <Copy size={16} className="me-2" />
+              نسخ المنشور
             </Button>
 
             {/* Secondary Actions */}
@@ -257,8 +257,8 @@ const PostPreview = ({
               variant="secondary"
               className="flex-1 sm:flex-none"
             >
-              <Download size={16} className="mr-2" />
-              Save
+              <Download size={16} className="me-2" />
+              حفظ
             </Button>
 
             {/* Tertiary Actions - in Dropdown for cleaner UI */}
@@ -267,20 +267,20 @@ const PostPreview = ({
                 icon={MessageSquare}
                 onClick={() => setShowFeedback(!showFeedback)}
               >
-                Improve Content
+                تحسين المحتوى
               </ActionMenuItem>
               <ActionMenuItem
                 icon={ImageIcon}
                 onClick={() => setShowImageModal(true)}
               >
-                Add Image
+                إضافة صورة
               </ActionMenuItem>
               {onRegenerate && (
                 <ActionMenuItem
                   icon={RefreshCw}
                   onClick={onRegenerate}
                 >
-                  Regenerate
+                  إعادة التوليد
                 </ActionMenuItem>
               )}
             </ActionMenu>
@@ -292,20 +292,20 @@ const PostPreview = ({
           <Card>
             <div className="space-y-4">
               <h3 className="text-base sm:text-lg font-medium text-gray-900">
-                How would you like to improve the post?
+                كيف تريد تحسين المنشور؟
               </h3>
 
               <textarea
                 value={feedback}
                 onChange={(e) => setFeedback(e.target.value)}
-                placeholder="Example: Make it more enthusiastic, add practical examples, make it shorter..."
+                placeholder="مثال: اجعله أكثر حماساً، أضف أمثلة عملية، اجعله أقصر..."
                 className="textarea-field h-24 text-sm sm:text-base"
                 maxLength={500}
               />
 
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                 <span className="text-xs sm:text-sm text-gray-500">
-                  {feedback.length} / 500 characters
+                  {feedback.length} / 500 حرف
                 </span>
 
                 <div className="flex gap-2 w-full sm:w-auto">
@@ -315,7 +315,7 @@ const PostPreview = ({
                     size="small"
                     className="flex-1 sm:flex-none"
                   >
-                    Cancel
+                    إلغاء
                   </Button>
                   <Button
                     onClick={handleFeedbackSubmit}
@@ -324,7 +324,7 @@ const PostPreview = ({
                     size="small"
                     className="flex-1 sm:flex-none"
                   >
-                    Improve Post
+                    تحسين المنشور
                   </Button>
                 </div>
               </div>

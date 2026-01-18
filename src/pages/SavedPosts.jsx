@@ -113,7 +113,7 @@ const SavedPosts = () => {
   }, [filteredPosts, currentPage]);
 
   const handleDelete = async (postId) => {
-    if (!confirm('Are you sure you want to delete this post?')) {
+    if (!confirm('هل أنت متأكد من حذف هذا المنشور؟')) {
       return;
     }
 
@@ -124,12 +124,12 @@ const SavedPosts = () => {
         if (selectedPost?.id === postId) {
           setSelectedPost(null);
         }
-        setToast({ isVisible: true, message: 'Post deleted successfully', type: 'success' });
+        setToast({ isVisible: true, message: 'تم حذف المنشور بنجاح', type: 'success' });
       } else {
-        setToast({ isVisible: true, message: 'Failed to delete post: ' + response.error?.message, type: 'error' });
+        setToast({ isVisible: true, message: 'فشل في حذف المنشور: ' + response.error?.message, type: 'error' });
       }
     } catch (error) {
-      setToast({ isVisible: true, message: 'Error deleting post: ' + error.message, type: 'error' });
+      setToast({ isVisible: true, message: 'خطأ في حذف المنشور: ' + error.message, type: 'error' });
     }
   };
 
@@ -138,7 +138,7 @@ const SavedPosts = () => {
       ? `${content}\n\n${hashtags.join(' ')}`
       : content;
     navigator.clipboard.writeText(fullText);
-    setToast({ isVisible: true, message: 'Post copied to clipboard!', type: 'success' });
+    setToast({ isVisible: true, message: 'تم نسخ المنشور!', type: 'success' });
   };
 
   const handleViewPost = (post) => {
@@ -149,7 +149,7 @@ const SavedPosts = () => {
 
   const handleImprovePost = async () => {
     if (!feedback.trim()) {
-      setToast({ isVisible: true, message: 'Please enter your feedback', type: 'warning' });
+      setToast({ isVisible: true, message: 'الرجاء إدخال ملاحظاتك', type: 'warning' });
       return;
     }
 
@@ -173,12 +173,12 @@ const SavedPosts = () => {
         setPosts(posts.map(p => p.id === selectedPost.id ? updatedPost : p));
         setSelectedPost(updatedPost);
         setFeedback('');
-        setToast({ isVisible: true, message: 'Post improved successfully!', type: 'success' });
+        setToast({ isVisible: true, message: 'تم تحسين المنشور بنجاح!', type: 'success' });
       } else {
-        throw new Error(response.error?.message || 'Failed to improve post');
+        throw new Error(response.error?.message || 'فشل في تحسين المنشور');
       }
     } catch (error) {
-      setToast({ isVisible: true, message: 'Failed to improve post: ' + error.message, type: 'error' });
+      setToast({ isVisible: true, message: 'فشل في تحسين المنشور: ' + error.message, type: 'error' });
     } finally {
       setIsImproving(false);
     }
@@ -205,12 +205,12 @@ const SavedPosts = () => {
 
         setPosts(posts.map(p => p.id === selectedPost.id ? updatedPost : p));
         setSelectedPost(updatedPost);
-        setToast({ isVisible: true, message: 'Hashtags regenerated!', type: 'success' });
+        setToast({ isVisible: true, message: 'تم إعادة توليد الهاشتاقات!', type: 'success' });
       } else {
-        throw new Error(response.error?.message || 'Failed to regenerate hashtags');
+        throw new Error(response.error?.message || 'فشل في إعادة توليد الهاشتاقات');
       }
     } catch (error) {
-      setToast({ isVisible: true, message: 'Failed to regenerate hashtags: ' + error.message, type: 'error' });
+      setToast({ isVisible: true, message: 'فشل في إعادة توليد الهاشتاقات: ' + error.message, type: 'error' });
     } finally {
       setIsImproving(false);
     }
@@ -231,11 +231,11 @@ const SavedPosts = () => {
 
         if (promptTexts.length > 0) {
           setImagePrompts(promptTexts);
-          setToast({ isVisible: true, message: 'Image prompts generated!', type: 'success' });
+          setToast({ isVisible: true, message: 'تم إنشاء وصف الصور!', type: 'success' });
         }
       }
     } catch (error) {
-      setToast({ isVisible: true, message: 'Failed to generate image prompts: ' + error.message, type: 'error' });
+      setToast({ isVisible: true, message: 'فشل في إنشاء وصف الصور: ' + error.message, type: 'error' });
     } finally {
       setImagePromptsLoading(false);
     }
@@ -245,7 +245,7 @@ const SavedPosts = () => {
     if (!selectedPost) return;
 
     if (!imageServiceAvailable) {
-      setToast({ isVisible: true, message: 'Image generation service not configured (HF_TOKEN required)', type: 'warning' });
+      setToast({ isVisible: true, message: 'خدمة إنشاء الصور غير مُهيأة (يتطلب HF_TOKEN)', type: 'warning' });
       return;
     }
 
@@ -269,10 +269,10 @@ const SavedPosts = () => {
         setPosts(posts.map(p => p.id === selectedPost.id ? updatedPost : p));
         setSelectedPost(updatedPost);
 
-        setToast({ isVisible: true, message: 'Image generated successfully!', type: 'success' });
+        setToast({ isVisible: true, message: 'تم إنشاء الصورة بنجاح!', type: 'success' });
       }
     } catch (error) {
-      setToast({ isVisible: true, message: 'Failed to generate image: ' + error.message, type: 'error' });
+      setToast({ isVisible: true, message: 'فشل في إنشاء الصورة: ' + error.message, type: 'error' });
     } finally {
       setImageGenerating(false);
     }
@@ -285,11 +285,11 @@ const SavedPosts = () => {
     link.href = getStaticUrl(generatedImage);
     link.download = generatedImage.split('/').pop();
     link.click();
-    setToast({ isVisible: true, message: 'Image downloaded!', type: 'success' });
+    setToast({ isVisible: true, message: 'تم تحميل الصورة!', type: 'success' });
   };
 
   const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString('ar-SA', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -317,7 +317,7 @@ const SavedPosts = () => {
             <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full blur opacity-20 animate-pulse"></div>
             <div className="relative animate-spin rounded-full h-16 w-16 border-4 border-gray-200 border-t-blue-600"></div>
           </div>
-          <p className="mt-4 text-gray-600 font-medium">Loading your posts...</p>
+          <p className="mt-4 text-gray-600 font-medium">جاري تحميل المنشورات...</p>
         </div>
       </div>
     );
@@ -335,11 +335,11 @@ const SavedPosts = () => {
         <div className="text-center">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3">
             <span className="bg-gradient-to-r from-blue-600 via-cyan-600 to-blue-600 bg-clip-text text-transparent">
-              Saved Posts
+              المنشورات المحفوظة
             </span>
           </h1>
           <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto px-4">
-            Manage and view your saved LinkedIn posts and drafts
+            إدارة وعرض منشورات لينكد إن والمسودات المحفوظة
           </p>
         </div>
 
@@ -349,18 +349,18 @@ const SavedPosts = () => {
             <div className="flex flex-col sm:flex-row gap-4">
               {/* Search Input */}
               <div className="flex-1 relative">
-                <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                <Search size={18} className="absolute start-3 top-1/2 -translate-y-1/2 text-gray-400" />
                 <input
                   type="text"
-                  placeholder="Search posts by title or content..."
+                  placeholder="البحث في المنشورات..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all text-sm"
+                  className="w-full ps-10 pe-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all text-sm"
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                    className="absolute end-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
                   >
                     <X size={16} />
                   </button>
@@ -375,10 +375,10 @@ const SavedPosts = () => {
                   onChange={(e) => setDateFilter(e.target.value)}
                   className="px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all text-sm bg-white min-w-[140px]"
                 >
-                  <option value="all">All Time</option>
-                  <option value="today">Today</option>
-                  <option value="week">This Week</option>
-                  <option value="month">This Month</option>
+                  <option value="all">كل الوقت</option>
+                  <option value="today">اليوم</option>
+                  <option value="week">هذا الأسبوع</option>
+                  <option value="month">هذا الشهر</option>
                 </select>
               </div>
             </div>
@@ -386,9 +386,9 @@ const SavedPosts = () => {
             {/* Results Count */}
             <div className="mt-3 text-sm text-gray-500">
               {searchQuery || dateFilter !== 'all' ? (
-                <span>Found <strong>{filteredPosts.length}</strong> posts matching your filters</span>
+                <span>تم العثور على <strong>{filteredPosts.length}</strong> منشور</span>
               ) : (
-                <span><strong>{posts.length}</strong> total posts</span>
+                <span><strong>{posts.length}</strong> منشور إجمالي</span>
               )}
             </div>
           </div>
@@ -400,8 +400,8 @@ const SavedPosts = () => {
               <div className="inline-block p-8 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-3xl mb-6">
                 <Eye size={80} className="text-blue-400" />
               </div>
-              <h2 className="text-2xl font-bold text-gray-700 mb-2">No Saved Posts Yet</h2>
-              <p className="text-gray-500 mb-6">Create your first post to see it here</p>
+              <h2 className="text-2xl font-bold text-gray-700 mb-2">لا توجد منشورات محفوظة</h2>
+              <p className="text-gray-500 mb-6">أنشئ أول منشور لك لتراه هنا</p>
               <a
                 href="/"
                 className="inline-flex items-center px-6 py-3 text-white font-semibold rounded-xl shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl relative overflow-hidden group"
@@ -410,7 +410,7 @@ const SavedPosts = () => {
                 <span className="absolute inset-0 w-full h-full">
                   <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
                 </span>
-                <span className="relative">Create Your First Post</span>
+                <span className="relative">إنشاء أول منشور</span>
               </a>
             </div>
           </div>
@@ -420,8 +420,8 @@ const SavedPosts = () => {
               <div className="inline-block p-6 bg-gray-100 rounded-2xl mb-4">
                 <Search size={48} className="text-gray-400" />
               </div>
-              <h3 className="text-lg font-semibold text-gray-700 mb-2">No posts found</h3>
-              <p className="text-gray-500 mb-4">Try adjusting your search or filters</p>
+              <h3 className="text-lg font-semibold text-gray-700 mb-2">لم يتم العثور على منشورات</h3>
+              <p className="text-gray-500 mb-4">جرب تعديل البحث أو الفلاتر</p>
               <button
                 onClick={() => {
                   setSearchQuery('');
@@ -429,7 +429,7 @@ const SavedPosts = () => {
                 }}
                 className="text-blue-600 hover:text-blue-700 font-medium"
               >
-                Clear all filters
+                مسح جميع الفلاتر
               </button>
             </div>
           </div>
@@ -440,7 +440,7 @@ const SavedPosts = () => {
               <div className="space-y-4">
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-1 h-6 bg-gradient-to-b from-blue-600 to-cyan-600 rounded-full"></div>
-                  <h2 className="text-xl font-semibold text-gray-900">Your Posts</h2>
+                  <h2 className="text-xl font-semibold text-gray-900">منشوراتك</h2>
                 </div>
                 {paginatedPosts.map((post) => (
                   <div
@@ -458,7 +458,7 @@ const SavedPosts = () => {
                     }`} style={{ background: 'linear-gradient(135deg, #0066cc 0%, #00b4d8 100%)' }}></div>
 
                     <div className="flex justify-between items-start mb-3">
-                      <h3 className="font-bold text-gray-900 line-clamp-1 flex-1 mr-2 text-sm sm:text-base">
+                      <h3 className="font-bold text-gray-900 line-clamp-1 flex-1 me-2 text-sm sm:text-base">
                         {post.title}
                       </h3>
                       <span className={`px-2.5 py-1 text-xs font-semibold rounded-full whitespace-nowrap ${
@@ -489,7 +489,7 @@ const SavedPosts = () => {
                           handleViewPost(post);
                         }}
                         className="p-2 text-gray-400 hover:text-purple-600 hover:bg-purple-50 rounded-lg transition-all duration-200"
-                        title="Edit & improve"
+                        title="تعديل وتحسين"
                       >
                         <Wand2 size={18} />
                       </button>
@@ -499,7 +499,7 @@ const SavedPosts = () => {
                           handleCopy(post.content, parseHashtags(post.hashtags));
                         }}
                         className="p-2 text-gray-400 hover:text-cyan-600 hover:bg-cyan-50 rounded-lg transition-all duration-200"
-                        title="Copy content"
+                        title="نسخ المحتوى"
                       >
                         <Copy size={18} />
                       </button>
@@ -509,7 +509,7 @@ const SavedPosts = () => {
                           handleDelete(post.id);
                         }}
                         className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all duration-200"
-                        title="Delete post"
+                        title="حذف المنشور"
                       >
                         <Trash2 size={18} />
                       </button>
@@ -559,7 +559,7 @@ const SavedPosts = () => {
               <div className="lg:sticky lg:top-24 h-fit">
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-1 h-6 bg-gradient-to-b from-cyan-600 to-blue-600 rounded-full"></div>
-                  <h2 className="text-xl font-semibold text-gray-900">Preview</h2>
+                  <h2 className="text-xl font-semibold text-gray-900">معاينة</h2>
                 </div>
 
                 <div className="bg-white rounded-xl border-2 border-gray-200 shadow-md overflow-hidden">
@@ -578,9 +578,9 @@ const SavedPosts = () => {
                                 U
                               </div>
                             </div>
-                            <div className="mr-3 sm:mr-4">
-                              <div className="font-bold text-gray-900 text-sm sm:text-base">Your Name</div>
-                              <div className="text-xs sm:text-sm text-gray-600">Content Creator</div>
+                            <div className="me-3 sm:me-4">
+                              <div className="font-bold text-gray-900 text-sm sm:text-base">اسمك</div>
+                              <div className="text-xs sm:text-sm text-gray-600">صانع محتوى</div>
                             </div>
                           </div>
 
@@ -644,9 +644,9 @@ const SavedPosts = () => {
                             variant="primary"
                             className="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
                           >
-                            <Wand2 size={16} className="mr-2" />
-                            <span className="hidden sm:inline">Edit & Improve</span>
-                            <span className="sm:hidden">Edit</span>
+                            <Wand2 size={16} className="me-2" />
+                            <span className="hidden sm:inline">تعديل وتحسين</span>
+                            <span className="sm:hidden">تعديل</span>
                           </Button>
                           <Button
                             onClick={() => handleCopy(selectedPost.content, parseHashtags(selectedPost.hashtags))}
@@ -656,7 +656,7 @@ const SavedPosts = () => {
                           </Button>
                           <Button
                             onClick={() => {
-                              if (confirm('Are you sure you want to delete this post?')) {
+                              if (confirm('هل أنت متأكد من حذف هذا المنشور؟')) {
                                 handleDelete(selectedPost.id);
                               }
                             }}
@@ -673,7 +673,7 @@ const SavedPosts = () => {
                       <div className="inline-block p-4 sm:p-6 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl mb-4">
                         <Eye size={40} className="text-blue-400 sm:w-14 sm:h-14" />
                       </div>
-                      <p className="text-gray-500 font-medium">Select a post to preview</p>
+                      <p className="text-gray-500 font-medium">اختر منشوراً للمعاينة</p>
                     </div>
                   )}
                 </div>
@@ -703,9 +703,9 @@ const SavedPosts = () => {
                       U
                     </div>
                   </div>
-                  <div className="mr-3 sm:mr-4">
-                    <div className="font-bold text-gray-900 text-sm sm:text-base">Your Name</div>
-                    <div className="text-xs sm:text-sm text-gray-600">Content Creator</div>
+                  <div className="me-3 sm:me-4">
+                    <div className="font-bold text-gray-900 text-sm sm:text-base">اسمك</div>
+                    <div className="text-xs sm:text-sm text-gray-600">صانع محتوى</div>
                   </div>
                 </div>
 
@@ -734,13 +734,13 @@ const SavedPosts = () => {
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
                   <span className="text-xs sm:text-sm text-gray-700">
-                    Version <span className="font-semibold text-blue-600">{selectedPost.version}</span>
+                    الإصدار <span className="font-semibold text-blue-600">{selectedPost.version}</span>
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-cyan-500 rounded-full"></div>
                   <span className="text-xs sm:text-sm text-gray-700">
-                    Created: {formatDate(selectedPost.created_at)}
+                    تاريخ الإنشاء: {formatDate(selectedPost.created_at)}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -760,23 +760,23 @@ const SavedPosts = () => {
                 <div className="flex items-center gap-2 mb-3">
                   <Wand2 className="text-purple-600" size={20} />
                   <h3 className="text-base sm:text-lg font-semibold text-gray-900">
-                    Improve This Post
+                    تحسين هذا المنشور
                   </h3>
                 </div>
                 <p className="text-xs sm:text-sm text-gray-600 mb-4">
-                  Tell the AI how you would like to improve this post
+                  أخبر الذكاء الاصطناعي كيف تريد تحسين هذا المنشور
                 </p>
                 <textarea
                   value={feedback}
                   onChange={(e) => setFeedback(e.target.value)}
-                  placeholder="Example: Make it more professional and add a call-to-action at the end..."
+                  placeholder="مثال: اجعله أكثر احترافية وأضف دعوة للتفاعل في النهاية..."
                   className="w-full p-3 sm:p-4 border-2 border-purple-200 rounded-xl focus:border-purple-400 focus:ring-2 focus:ring-purple-100 outline-none transition-all resize-none text-gray-900 text-sm sm:text-base"
                   rows={4}
                   maxLength={500}
                 />
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-3 gap-3">
                   <span className="text-xs sm:text-sm text-gray-500">
-                    {feedback.length} / 500 characters
+                    {feedback.length} / 500 حرف
                   </span>
                   <Button
                     onClick={handleImprovePost}
@@ -784,8 +784,8 @@ const SavedPosts = () => {
                     variant="primary"
                     className="w-full sm:w-auto bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
                   >
-                    <Wand2 size={16} className="mr-2" />
-                    Improve Post
+                    <Wand2 size={16} className="me-2" />
+                    تحسين المنشور
                   </Button>
                 </div>
               </div>
@@ -797,8 +797,8 @@ const SavedPosts = () => {
                   variant="primary"
                   className="flex-1"
                 >
-                  <Copy size={16} className="mr-2" />
-                  Copy Post
+                  <Copy size={16} className="me-2" />
+                  نسخ المنشور
                 </Button>
 
                 <ActionMenu align="right">
@@ -807,25 +807,25 @@ const SavedPosts = () => {
                     onClick={handleRegenerateHashtags}
                     loading={isImproving}
                   >
-                    Regenerate Hashtags
+                    إعادة توليد الهاشتاقات
                   </ActionMenuItem>
                   <ActionMenuItem
                     icon={ImageIcon}
                     onClick={() => setShowImageModal(true)}
                   >
-                    Add Image
+                    إضافة صورة
                   </ActionMenuItem>
                   <ActionMenuItem
                     icon={Trash2}
                     variant="danger"
                     onClick={() => {
-                      if (confirm('Are you sure you want to delete this post?')) {
+                      if (confirm('هل أنت متأكد من حذف هذا المنشور؟')) {
                         handleDelete(selectedPost.id);
                         setIsModalOpen(false);
                       }
                     }}
                   >
-                    Delete Post
+                    حذف المنشور
                   </ActionMenuItem>
                 </ActionMenu>
               </div>

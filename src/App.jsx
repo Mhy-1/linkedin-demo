@@ -110,8 +110,8 @@ const HomePage = () => {
   };
 
   const mobileTabs = [
-    { id: 'form', label: 'Create', icon: PenSquare },
-    { id: 'preview', label: 'Preview', icon: Eye, badge: generatedPost ? '1' : null }
+    { id: 'form', label: 'إنشاء', icon: PenSquare },
+    { id: 'preview', label: 'معاينة', icon: Eye, badge: generatedPost ? '1' : null }
   ];
 
   return (
@@ -120,11 +120,11 @@ const HomePage = () => {
       <div className="text-center mb-6">
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3">
           <span className="bg-gradient-to-r from-blue-600 via-cyan-600 to-blue-600 bg-clip-text text-transparent">
-            Create New Post
+            إنشاء منشور جديد
           </span>
         </h1>
         <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto px-4">
-          Use AI to create professional and impactful LinkedIn posts that engage your audience
+          استخدم الذكاء الاصطناعي لإنشاء منشورات لينكد إن احترافية ومؤثرة تجذب جمهورك
         </p>
 
         {(generatedPost || formMetadata) && (
@@ -132,7 +132,7 @@ const HomePage = () => {
             onClick={handleClearAll}
             className="mt-4 px-5 py-2 text-sm font-medium text-red-600 hover:text-white hover:bg-red-500 bg-red-50 rounded-lg transition-all duration-300 hover:shadow-lg"
           >
-            Clear All & Start Fresh
+            مسح الكل والبدء من جديد
           </button>
         )}
       </div>
@@ -151,7 +151,7 @@ const HomePage = () => {
         <div className={`space-y-4 ${activeTab === 'form' ? 'block' : 'hidden lg:block'}`}>
           <div className="hidden lg:flex items-center gap-2 mb-4">
             <div className="w-1 h-6 bg-gradient-to-b from-blue-600 to-cyan-600 rounded-full"></div>
-            <h2 className="text-xl font-semibold text-gray-900">Post Details</h2>
+            <h2 className="text-xl font-semibold text-gray-900">تفاصيل المنشور</h2>
           </div>
           <PostForm onPostGenerated={handlePostGenerated} />
         </div>
@@ -160,7 +160,7 @@ const HomePage = () => {
         <div className={`space-y-4 ${activeTab === 'preview' ? 'block' : 'hidden lg:block'}`}>
           <div className="hidden lg:flex items-center gap-2 mb-4">
             <div className="w-1 h-6 bg-gradient-to-b from-cyan-600 to-blue-600 rounded-full"></div>
-            <h2 className="text-xl font-semibold text-gray-900">Preview</h2>
+            <h2 className="text-xl font-semibold text-gray-900">معاينة</h2>
           </div>
           <PostPreview
             content={generatedPost?.content}
@@ -179,7 +179,7 @@ const HomePage = () => {
                 className="w-full py-3 px-4 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-xl transition-colors flex items-center justify-center gap-2"
               >
                 <PenSquare size={18} />
-                Back to Form
+                العودة للنموذج
               </button>
             </div>
           )}
@@ -210,8 +210,8 @@ const App = () => {
                 <div className="flex items-center justify-center min-h-[60vh]">
                   <div className="text-center">
                     <div className="text-8xl mb-6">404</div>
-                    <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mb-2">Page Not Found</h1>
-                    <p className="text-gray-600 text-lg">The page you are looking for does not exist</p>
+                    <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mb-2">الصفحة غير موجودة</h1>
+                    <p className="text-gray-600 text-lg">الصفحة التي تبحث عنها غير موجودة</p>
                   </div>
                 </div>
               } />
@@ -222,10 +222,15 @@ const App = () => {
         {/* Footer */}
         <footer className="bg-white/80 backdrop-blur-md border-t border-gray-200 mt-auto">
           <div className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
-              <span>&copy; {new Date().getFullYear()}</span>
-              <span className="font-semibold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">LinkedIn Post Generator</span>
-              <span className="hidden sm:inline">- Built with AI</span>
+            <div className="flex flex-col items-center gap-3">
+              {/* Demo Badge */}
+              <span className="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-medium">
+                نسخة تجريبية - Demo
+              </span>
+              {/* Copyright */}
+              <p className="text-sm text-gray-600">
+                &copy; {new Date().getFullYear()} م.مشاري دعجم
+              </p>
             </div>
           </div>
         </footer>

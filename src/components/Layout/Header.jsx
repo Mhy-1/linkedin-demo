@@ -7,9 +7,9 @@ const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { path: '/', label: 'Create Post', icon: <FileText size={20} /> },
-    { path: '/history', label: 'Saved Posts', icon: <History size={20} /> },
-    { path: '/settings', label: 'Settings', icon: <Settings size={20} /> }
+    { path: '/', label: 'إنشاء منشور', icon: <FileText size={20} /> },
+    { path: '/history', label: 'المنشورات المحفوظة', icon: <History size={20} /> },
+    { path: '/settings', label: 'الإعدادات', icon: <Settings size={20} /> }
   ];
 
   return (
@@ -29,9 +29,9 @@ const Header = () => {
               </div>
               <div>
                 <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
-                  LinkedIn Post Generator
+                  مولد منشورات لينكد إن
                 </h1>
-                <p className="text-xs text-gray-500 -mt-0.5">AI-Powered Content Creation</p>
+                <p className="text-xs text-gray-500 -mt-0.5">إنشاء محتوى بالذكاء الاصطناعي</p>
               </div>
             </Link>
           </div>
@@ -57,7 +57,7 @@ const Header = () => {
                   <span className="absolute bottom-0 left-0 w-full h-1 bg-white/30 rounded-full"></span>
                 )}
                 {item.icon}
-                <span className="mr-2">{item.label}</span>
+                <span className="me-2">{item.label}</span>
               </Link>
             ))}
           </nav>
@@ -90,7 +90,7 @@ const Header = () => {
                   }`}
                 >
                   {item.icon}
-                  <span className="mr-2">{item.label}</span>
+                  <span className="me-2">{item.label}</span>
                 </Link>
               ))}
             </nav>

@@ -1,113 +1,113 @@
 // Language options
 export const LANGUAGE_OPTIONS = [
-  { value: 'arabic', label: 'Arabic' },
-  { value: 'english', label: 'English' },
-  { value: 'mixed', label: 'Mixed (Arabic + English)' }
+  { value: 'arabic', label: 'عربي' },
+  { value: 'english', label: 'إنجليزي' },
+  { value: 'mixed', label: 'مختلط (عربي + إنجليزي)' }
 ];
 
 // Tone options
 export const TONE_OPTIONS = [
-  { value: 'professional', label: 'Professional' },
-  { value: 'friendly', label: 'Friendly' },
-  { value: 'motivational', label: 'Motivational' },
-  { value: 'educational', label: 'Educational' },
-  { value: 'storytelling', label: 'Storytelling' },
-  { value: 'thought_leadership', label: 'Thought Leadership' },
-  { value: 'conversational', label: 'Conversational' }
+  { value: 'professional', label: 'احترافي' },
+  { value: 'friendly', label: 'ودي' },
+  { value: 'motivational', label: 'تحفيزي' },
+  { value: 'educational', label: 'تعليمي' },
+  { value: 'storytelling', label: 'قصصي' },
+  { value: 'thought_leadership', label: 'قيادة فكرية' },
+  { value: 'conversational', label: 'محادثاتي' }
 ];
 
 // Main topic categories
 export const TOPIC_OPTIONS = [
-  // Technology & Programming
-  { value: 'artificial_intelligence', label: 'Artificial Intelligence', category: 'Technology' },
-  { value: 'programming', label: 'Programming & Development', category: 'Technology' },
-  { value: 'data_science', label: 'Data Science', category: 'Technology' },
-  { value: 'cybersecurity', label: 'Cybersecurity', category: 'Technology' },
-  { value: 'blockchain', label: 'Blockchain', category: 'Technology' },
-  { value: 'cloud_computing', label: 'Cloud Computing', category: 'Technology' },
-  { value: 'mobile_development', label: 'Mobile Development', category: 'Technology' },
-  { value: 'web_development', label: 'Web Development', category: 'Technology' },
-  { value: 'software_architecture', label: 'Software Architecture', category: 'Technology' },
-  { value: 'devops', label: 'DevOps & CI/CD', category: 'Technology' },
+  // Technology & Programming - التقنية والبرمجة
+  { value: 'artificial_intelligence', label: 'الذكاء الاصطناعي', category: 'التقنية' },
+  { value: 'programming', label: 'البرمجة والتطوير', category: 'التقنية' },
+  { value: 'data_science', label: 'علم البيانات', category: 'التقنية' },
+  { value: 'cybersecurity', label: 'الأمن السيبراني', category: 'التقنية' },
+  { value: 'blockchain', label: 'البلوكتشين', category: 'التقنية' },
+  { value: 'cloud_computing', label: 'الحوسبة السحابية', category: 'التقنية' },
+  { value: 'mobile_development', label: 'تطوير تطبيقات الجوال', category: 'التقنية' },
+  { value: 'web_development', label: 'تطوير الويب', category: 'التقنية' },
+  { value: 'software_architecture', label: 'هندسة البرمجيات', category: 'التقنية' },
+  { value: 'devops', label: 'DevOps وCI/CD', category: 'التقنية' },
 
-  // Enterprise Software & SAP
-  { value: 'sap_consulting', label: 'SAP Consulting', category: 'SAP & Enterprise' },
-  { value: 'sap_s4hana', label: 'SAP S/4HANA', category: 'SAP & Enterprise' },
-  { value: 'sap_implementation', label: 'SAP Implementation', category: 'SAP & Enterprise' },
-  { value: 'erp_systems', label: 'ERP Systems', category: 'SAP & Enterprise' },
-  { value: 'sap_migration', label: 'SAP Migration', category: 'SAP & Enterprise' },
-  { value: 'sap_integration', label: 'SAP Integration', category: 'SAP & Enterprise' },
-  { value: 'sap_analytics', label: 'SAP Analytics & BI', category: 'SAP & Enterprise' },
-  { value: 'sap_automation', label: 'SAP Automation', category: 'SAP & Enterprise' },
-  { value: 'enterprise_software', label: 'Enterprise Software', category: 'SAP & Enterprise' },
-  { value: 'system_optimization', label: 'System Optimization', category: 'SAP & Enterprise' },
+  // Enterprise Software & SAP - أنظمة المؤسسات وSAP
+  { value: 'sap_consulting', label: 'استشارات SAP', category: 'SAP والأنظمة' },
+  { value: 'sap_s4hana', label: 'SAP S/4HANA', category: 'SAP والأنظمة' },
+  { value: 'sap_implementation', label: 'تنفيذ SAP', category: 'SAP والأنظمة' },
+  { value: 'erp_systems', label: 'أنظمة ERP', category: 'SAP والأنظمة' },
+  { value: 'sap_migration', label: 'ترحيل SAP', category: 'SAP والأنظمة' },
+  { value: 'sap_integration', label: 'تكامل SAP', category: 'SAP والأنظمة' },
+  { value: 'sap_analytics', label: 'تحليلات SAP وBI', category: 'SAP والأنظمة' },
+  { value: 'sap_automation', label: 'أتمتة SAP', category: 'SAP والأنظمة' },
+  { value: 'enterprise_software', label: 'برمجيات المؤسسات', category: 'SAP والأنظمة' },
+  { value: 'system_optimization', label: 'تحسين الأنظمة', category: 'SAP والأنظمة' },
 
-  // Business & Entrepreneurship
-  { value: 'entrepreneurship', label: 'Entrepreneurship', category: 'Business' },
-  { value: 'startups', label: 'Startups', category: 'Business' },
-  { value: 'business_strategy', label: 'Business Strategy', category: 'Business' },
-  { value: 'digital_transformation', label: 'Digital Transformation', category: 'Business' },
-  { value: 'project_management', label: 'Project Management', category: 'Business' },
-  { value: 'innovation', label: 'Innovation', category: 'Business' },
-  { value: 'finance', label: 'Finance & Investment', category: 'Business' },
-  { value: 'ecommerce', label: 'E-commerce', category: 'Business' },
+  // Business & Entrepreneurship - الأعمال وريادة الأعمال
+  { value: 'entrepreneurship', label: 'ريادة الأعمال', category: 'الأعمال' },
+  { value: 'startups', label: 'الشركات الناشئة', category: 'الأعمال' },
+  { value: 'business_strategy', label: 'استراتيجية الأعمال', category: 'الأعمال' },
+  { value: 'digital_transformation', label: 'التحول الرقمي', category: 'الأعمال' },
+  { value: 'project_management', label: 'إدارة المشاريع', category: 'الأعمال' },
+  { value: 'innovation', label: 'الابتكار', category: 'الأعمال' },
+  { value: 'finance', label: 'المالية والاستثمار', category: 'الأعمال' },
+  { value: 'ecommerce', label: 'التجارة الإلكترونية', category: 'الأعمال' },
 
-  // Career & Professional Development
-  { value: 'career_development', label: 'Career Development', category: 'Professional' },
-  { value: 'leadership', label: 'Leadership & Management', category: 'Professional' },
-  { value: 'skills_development', label: 'Skills Development', category: 'Professional' },
-  { value: 'networking', label: 'Professional Networking', category: 'Professional' },
-  { value: 'remote_work', label: 'Remote Work', category: 'Professional' },
-  { value: 'work_life_balance', label: 'Work-Life Balance', category: 'Professional' },
-  { value: 'job_search', label: 'Job Search', category: 'Professional' },
-  { value: 'interview_skills', label: 'Interview Skills', category: 'Professional' },
+  // Career & Professional Development - المسار المهني والتطوير
+  { value: 'career_development', label: 'التطوير المهني', category: 'المهني' },
+  { value: 'leadership', label: 'القيادة والإدارة', category: 'المهني' },
+  { value: 'skills_development', label: 'تطوير المهارات', category: 'المهني' },
+  { value: 'networking', label: 'التواصل المهني', category: 'المهني' },
+  { value: 'remote_work', label: 'العمل عن بُعد', category: 'المهني' },
+  { value: 'work_life_balance', label: 'التوازن بين العمل والحياة', category: 'المهني' },
+  { value: 'job_search', label: 'البحث عن عمل', category: 'المهني' },
+  { value: 'interview_skills', label: 'مهارات المقابلات', category: 'المهني' },
 
-  // Marketing & Sales
-  { value: 'digital_marketing', label: 'Digital Marketing', category: 'Marketing' },
-  { value: 'social_media', label: 'Social Media', category: 'Marketing' },
-  { value: 'content_marketing', label: 'Content Marketing', category: 'Marketing' },
-  { value: 'branding', label: 'Branding', category: 'Marketing' },
-  { value: 'seo', label: 'SEO', category: 'Marketing' },
-  { value: 'sales_strategy', label: 'Sales Strategy', category: 'Marketing' },
+  // Marketing & Sales - التسويق والمبيعات
+  { value: 'digital_marketing', label: 'التسويق الرقمي', category: 'التسويق' },
+  { value: 'social_media', label: 'وسائل التواصل الاجتماعي', category: 'التسويق' },
+  { value: 'content_marketing', label: 'تسويق المحتوى', category: 'التسويق' },
+  { value: 'branding', label: 'بناء العلامة التجارية', category: 'التسويق' },
+  { value: 'seo', label: 'تحسين محركات البحث', category: 'التسويق' },
+  { value: 'sales_strategy', label: 'استراتيجية المبيعات', category: 'التسويق' },
 
-  // Personal Development
-  { value: 'productivity', label: 'Productivity', category: 'Personal' },
-  { value: 'time_management', label: 'Time Management', category: 'Personal' },
-  { value: 'learning', label: 'Learning & Development', category: 'Personal' },
-  { value: 'mindset', label: 'Mindset', category: 'Personal' },
-  { value: 'motivation', label: 'Motivation', category: 'Personal' },
-  { value: 'success_stories', label: 'Success Stories', category: 'Personal' },
+  // Personal Development - التطوير الشخصي
+  { value: 'productivity', label: 'الإنتاجية', category: 'شخصي' },
+  { value: 'time_management', label: 'إدارة الوقت', category: 'شخصي' },
+  { value: 'learning', label: 'التعلم والتطوير', category: 'شخصي' },
+  { value: 'mindset', label: 'العقلية', category: 'شخصي' },
+  { value: 'motivation', label: 'التحفيز', category: 'شخصي' },
+  { value: 'success_stories', label: 'قصص النجاح', category: 'شخصي' },
 
-  // Industry Specific
-  { value: 'healthcare', label: 'Healthcare', category: 'Industries' },
-  { value: 'education', label: 'Education', category: 'Industries' },
-  { value: 'manufacturing', label: 'Manufacturing', category: 'Industries' },
-  { value: 'real_estate', label: 'Real Estate', category: 'Industries' },
-  { value: 'consulting', label: 'Consulting', category: 'Industries' },
-  { value: 'hr', label: 'Human Resources', category: 'Industries' }
+  // Industry Specific - قطاعات محددة
+  { value: 'healthcare', label: 'الرعاية الصحية', category: 'القطاعات' },
+  { value: 'education', label: 'التعليم', category: 'القطاعات' },
+  { value: 'manufacturing', label: 'التصنيع', category: 'القطاعات' },
+  { value: 'real_estate', label: 'العقارات', category: 'القطاعات' },
+  { value: 'consulting', label: 'الاستشارات', category: 'القطاعات' },
+  { value: 'hr', label: 'الموارد البشرية', category: 'القطاعات' }
 ];
 
 // Length options
 export const LENGTH_OPTIONS = [
-  { value: 'short', label: 'Short (100-200 words)' },
-  { value: 'medium', label: 'Medium (200-400 words)' },
-  { value: 'long', label: 'Long (400-600 words)' },
-  { value: 'custom', label: 'Custom' }
+  { value: 'short', label: 'قصير (100-200 كلمة)' },
+  { value: 'medium', label: 'متوسط (200-400 كلمة)' },
+  { value: 'long', label: 'طويل (400-600 كلمة)' },
+  { value: 'custom', label: 'مخصص' }
 ];
 
 // Status options
 export const STATUS_OPTIONS = [
-  { value: 'draft', label: 'Draft' },
-  { value: 'refined', label: 'Refined' },
-  { value: 'final', label: 'Final' }
+  { value: 'draft', label: 'مسودة' },
+  { value: 'refined', label: 'محسّن' },
+  { value: 'final', label: 'نهائي' }
 ];
 
 // Character count thresholds
 export const CHARACTER_LIMITS = {
-  SHORT: { min: 0, max: 1300, status: 'warning', message: 'Too short' },
-  IDEAL: { min: 1300, max: 2000, status: 'success', message: 'Perfect for LinkedIn' },
-  LONG: { min: 2000, max: 3000, status: 'warning', message: 'A bit long' },
-  TOO_LONG: { min: 3000, max: Infinity, status: 'error', message: 'Too long - may be cut off' }
+  SHORT: { min: 0, max: 1300, status: 'warning', message: 'قصير جداً' },
+  IDEAL: { min: 1300, max: 2000, status: 'success', message: 'مثالي للينكد إن' },
+  LONG: { min: 2000, max: 3000, status: 'warning', message: 'طويل قليلاً' },
+  TOO_LONG: { min: 3000, max: Infinity, status: 'error', message: 'طويل جداً - قد يتم اقتطاعه' }
 };
 
 // Local storage keys

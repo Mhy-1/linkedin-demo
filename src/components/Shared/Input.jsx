@@ -17,7 +17,7 @@ const Input = ({
 }) => {
   const [isFocused, setIsFocused] = useState(false);
 
-  const inputClasses = `input-field ${error ? '!border-red-400 focus:!border-red-500' : ''} ${icon ? 'pr-10' : ''} ${className}`;
+  const inputClasses = `input-field ${error ? '!border-red-400 focus:!border-red-500' : ''} ${icon ? 'pe-10' : ''} ${className}`;
 
   return (
     <div className="w-full">
@@ -45,7 +45,7 @@ const Input = ({
         />
 
         {icon && (
-          <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none">
+          <div className="absolute start-3 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none">
             {icon}
           </div>
         )}
@@ -59,7 +59,7 @@ const Input = ({
         )}
 
         {showCounter && maxLength && (
-          <span className={`text-sm ml-auto ${
+          <span className={`text-sm ms-auto ${
             value?.length >= maxLength ? 'text-red-600' : 'text-gray-500'
           }`}>
             {value?.length || 0} / {maxLength}
