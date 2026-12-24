@@ -1,0 +1,610 @@
+:root {
+  --blue: #1f3dff;
+  --pale: #e3e8ff;
+  --ink: #14161c;
+  --pencil: #c4301c;
+  --headline: clamp(46px, 5.9vw, 92px);
+  --face: 'Special Gothic', 'Estedad', 'Arial Narrow', sans-serif;
+  color-scheme: light;
+  accent-color: var(--blue);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--blue);
+  -webkit-text-size-adjust: 100%;
+  overflow-y: scroll;
+  scrollbar-color: #8d9fff transparent;
+}
+
+body {
+  min-width: 320px;
+  color: #fff;
+  font: 400 17px/1.45 var(--face);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  color: var(--blue);
+  background: #fff;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+:focus-visible,
+label:has(input:focus-visible) > span {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* One lamp above the sheet falls on the wall behind it. */
+.field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(80% 78% at 65% 4%, #3450ff, transparent 72%),
+    linear-gradient(var(--blue), #1a34ee 68%, #152be0);
+}
+
+[dir='rtl'] .field {
+  transform: scaleX(-1);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-inline: clamp(8px, 3.9vw, 72px);
+}
+
+/* Bar */
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 84px;
+}
+
+.brand {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 23px;
+  font-weight: 640;
+  font-stretch: 108%;
+  text-decoration: none;
+}
+
+.brandMark {
+  width: 28px;
+  height: 28px;
+}
+
+.bar nav {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.bar nav > * {
+  padding-block: 10px;
+  text-decoration: none;
+}
+
+.bar nav > :hover {
+  text-decoration: underline;
+}
+
+/* Words */
+
+.say {
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  font-size: var(--headline);
+  font-weight: 620;
+  font-stretch: 100%;
+  line-height: 0.93;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+:lang(ar) h1 {
+  font-size: clamp(42px, 5vw, 78px);
+  font-weight: 760;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.summary {
+  max-width: 25em;
+  margin-top: 22px;
+  font-size: 19px;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+:lang(ar) .summary {
+  line-height: 1.7;
+}
+
+/* The notes are listed here only when the margin of the sheet is missing, or too small for them. */
+main:has(.front .notes:not([data-crowded])) .noteList {
+  display: none;
+}
+
+/* Which sheet is on the table */
+
+.sheets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+}
+
+.sheets label {
+  position: relative;
+  cursor: pointer;
+}
+
+.sheets input,
+.screens input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.sheets span,
+.quiet {
+  display: block;
+  padding-block: 9px 7px;
+  color: var(--pale);
+  border-bottom: 2px solid transparent;
+}
+
+.sheets label:hover span,
+.quiet:hover {
+  color: #fff;
+}
+
+.sheets :checked + span {
+  color: #fff;
+  border-color: #fff;
+}
+
+.quiet {
+  margin-inline-start: auto;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+/* Where it is read, and copy */
+
+.screens {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.screens label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.screens label > span {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 1px 9px;
+  align-items: center;
+  height: 100%;
+  padding: 12px 14px 13px 13px;
+  color: var(--pale);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.38);
+  transition: box-shadow 0.16s;
+}
+
+.screens b {
+  font-weight: 560;
+}
+
+.screens small {
+  grid-column: 2;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.screens label:hover > span {
+  color: #fff;
+  box-shadow: inset 0 0 0 1px #fff;
+}
+
+.screens :checked + span {
+  color: #fff;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+.screenShape {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.copy {
+  height: 56px;
+  padding-inline: 26px;
+  font-size: 18px;
+  font-weight: 560;
+  color: #1a33e6;
+  background: #fff;
+  border-radius: 6px;
+  transition:
+    background 0.16s,
+    transform 0.16s;
+}
+
+.copy:hover {
+  background: #e9edff;
+}
+
+.copy:active {
+  transform: translateY(1px);
+}
+
+.copy:disabled {
+  color: #dfe5ff;
+  background: rgb(255 255 255 / 0.18);
+}
+
+.news {
+  min-height: 4.35em;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.news button {
+  margin-inline-start: 0.5em;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 48px;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-block: 28px 30px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--pale);
+}
+
+footer p {
+  max-width: 62ch;
+}
+
+/* Wide: words on one side, the sheet on the other */
+
+@media (width >= 1180px) {
+  main {
+    display: grid;
+    grid-template:
+      'sheets sheets' auto
+      'say stage' auto
+      'dock stage' auto
+      'dock notes' 1fr / minmax(340px, 29.5%) minmax(0, 1fr);
+    column-gap: clamp(40px, 4.4vw, 72px);
+  }
+
+  .sheets {
+    grid-area: sheets;
+    margin-block: 14px 26px;
+    margin-inline-start: calc(max(340px, 29.5%) + clamp(40px, 4.4vw, 72px));
+  }
+
+  .say {
+    grid-area: say;
+    /* Three lines of headline and three of summary, so the controls below never move. */
+    min-height: calc(var(--headline) * 2.79 + 104px);
+  }
+
+  .stage {
+    grid-area: stage;
+  }
+
+  .noteList {
+    grid-area: notes;
+    padding-bottom: 20px;
+  }
+
+  .dock {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    grid-area: dock;
+    margin-top: 34px;
+  }
+
+}
+
+/* Between: everything in one column, the actions stay in reach */
+
+@media (width < 1180px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 880px;
+    margin-inline: auto;
+  }
+
+  .say {
+    order: 0;
+    margin-top: 10px;
+  }
+
+  .sheets {
+    order: 1;
+    margin-block: 26px 16px;
+  }
+
+  .stage {
+    order: 2;
+  }
+
+  .noteList {
+    order: 3;
+  }
+
+  .dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px 14px;
+    order: 4;
+    padding-block: 12px max(14px, env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, #182fe6 16px);
+  }
+
+  .news {
+    grid-column: 1 / -1;
+    order: -1;
+    min-height: 1.45em;
+  }
+
+  /* Two lines, whether or not notes are waiting behind the fold. */
+  .summary {
+    max-width: 34em;
+    min-height: 2.84em;
+  }
+
+  :lang(ar) .summary {
+    min-height: 3.4em;
+  }
+}
+
+/* Too low for a bar that stays: it would cover the edge you pull, which also needs room to travel. */
+@media (720px <= width < 1180px) and (height < 960px) {
+  .bar {
+    height: 62px;
+  }
+
+  main {
+    max-width: 740px;
+  }
+
+  .say {
+    margin-top: 0;
+  }
+
+  .summary {
+    margin-top: 10px;
+  }
+
+  .sheets {
+    margin-block: 10px 12px;
+  }
+
+  .dock {
+    position: static;
+    background: none;
+  }
+}
+
+/* In the hand: the sheet comes first */
+
+@media (width < 720px) {
+  #root {
+    padding-inline: 8px;
+  }
+
+  .bar {
+    height: 58px;
+    padding-inline: 10px;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .brandMark {
+    width: 24px;
+    height: 24px;
+  }
+
+  .bar nav {
+    gap: 22px;
+    font-size: 16px;
+  }
+
+  :root {
+    --headline: clamp(40px, 12.2vw, 60px);
+  }
+
+  :lang(ar) h1 {
+    font-size: clamp(36px, 10.6vw, 54px);
+  }
+
+  .stage {
+    order: 0;
+  }
+
+  .say {
+    order: 1;
+    min-height: 0;
+    margin-top: 4px;
+    padding-inline: 10px;
+  }
+
+  .summary {
+    margin-top: 14px;
+    font-size: 17px;
+  }
+
+  .behind {
+    display: none;
+  }
+
+  .noteList {
+    order: 2;
+    padding: 24px 10px 0;
+  }
+
+  .sheets {
+    order: 3;
+    gap: 0 22px;
+    margin: 26px 10px 8px;
+  }
+
+  .dock {
+    margin-inline: -8px;
+    padding-inline: 12px;
+    background: #182fe6;
+    box-shadow: 0 -10px 30px rgb(8 20 130 / 0.35);
+  }
+
+  .screens {
+    gap: 6px;
+  }
+
+  .screens label > span {
+    grid-template-columns: 1fr;
+    padding: 7px 9px 8px;
+  }
+
+  .screens .screenShape {
+    display: none;
+  }
+
+  .screens small {
+    grid-column: 1;
+    font-size: 13px;
+  }
+
+  .copy {
+    height: auto;
+    padding-inline: 14px;
+    font-size: 17px;
+  }
+
+  .news {
+    font-size: 15px;
+  }
+
+  footer {
+    padding-inline: 10px;
+  }
+}
+
+@media (width < 370px) {
+  .screens small {
+    font-size: 12px;
+    font-stretch: 80%;
+  }
+
+  .copy {
+    padding-inline: 11px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* The sheet alone on its field, for films and pictures: ?only=sheet */
+
+[data-only='sheet'] :is(.bar, .say, .sheets, .noteList, .dock, footer) {
+  display: none;
+}
+
+[data-only='sheet'] main {
+  display: block;
+  width: 100%;
+  max-width: 880px;
+  margin: auto;
+}
