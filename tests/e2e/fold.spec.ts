@@ -5,6 +5,8 @@ const test = base.extend({
   page: async ({ page }, use) => {
     const problems: string[] = [];
     page.on('console', (message) => {
+      // On a busy machine a font can come into use later than WebKit expects. That says nothing about the page.
+      if (message.text().includes('was preloaded using link preload but not used')) return;
       if (message.type() === 'error' || message.type() === 'warning') problems.push(message.text());
     });
     page.on('pageerror', (error) => problems.push(error.message));

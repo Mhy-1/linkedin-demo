@@ -117,6 +117,15 @@ test('a word that the cut splits counts as hidden', () => {
   assert.deepEqual(countWords('one two'), { shown: 2, hidden: 0 });
 });
 
+test('a number is a word, also in Safari, which does not say so', (t) => {
+  const { segment } = Intl.Segmenter.prototype;
+  t.mock.method(Intl.Segmenter.prototype, 'segment', function (this: Intl.Segmenter, text: string) {
+    return Array.from(segment.call(this, text), (part) => ({ ...part, isWordLike: part.isWordLike && !/\p{N}/u.test(part.segment) }));
+  });
+  assert.deepEqual(countWords('Before: 38 of 100. After, in v2: 61%'), { shown: 8, hidden: 0 });
+  assert.deepEqual(countWords('قبل ٣٨ من ١٠٠'), { shown: 4, hidden: 0 });
+});
+
 test('an excerpt stays on one line and never cuts a character', () => {
   assert.equal(excerpt('\n  Short line\nNext', 30), 'Short line');
   assert.equal(excerpt('👩🏽‍💻👩🏽‍💻👩🏽‍💻', 2), '👩🏽‍💻👩🏽‍💻…');
