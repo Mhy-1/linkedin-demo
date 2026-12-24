@@ -1,5 +1,7 @@
 const characters = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 const words = new Intl.Segmenter(undefined, { granularity: 'word' });
+/** Asked for here, because the browsers disagree: in Safari neither "38" nor "v2" is `isWordLike`. */
+const LETTER_OR_DIGIT = /[\p{L}\p{N}]/u;
 
 /** What a person would call one character: an emoji with its skin tone, a letter with its diacritics. */
 export function graphemes(text: string): string[] {
@@ -29,7 +31,7 @@ export function countWords(text: string, at = text.length): { shown: number; hid
   let shown = 0;
   let hidden = 0;
   for (const part of words.segment(text)) {
-    if (!part.isWordLike) continue;
+    if (!LETTER_OR_DIGIT.test(part.segment)) continue;
     if (part.index + part.segment.length <= at) shown++;
     else hidden++;
   }
