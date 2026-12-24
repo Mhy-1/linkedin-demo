@@ -11,15 +11,7 @@ export default defineConfig({
   reporter: 'list',
   use: { baseURL, contextOptions: { reducedMotion: 'reduce' } },
   projects: [
-    {
-      name: 'chromium',
-      use: {
-        ...devices['Desktop Chrome'],
-        viewport: { width: 1440, height: 900 },
-        // Without a screen, Chromium on Linux rounds the letters of a page to whole pixels, but not those of a canvas.
-        launchOptions: { args: ['--font-render-hinting=none'] },
-      },
-    },
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
     { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 } } },
   ],
