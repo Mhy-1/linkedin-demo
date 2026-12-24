@@ -21,19 +21,25 @@ function plainWidth(text: string): number {
 }
 
 /**
- * A tab skips a stop that is too close: closer than half a zero, says CSS, but Chromium takes half
- * a space. So the first tab asks the browser, by setting one whose stop lies between the two.
+ * A tab skips a stop that is too close, and browsers disagree on what that is: half a zero, or half
+ * a space. So the first tab asks this one, by moving a stop closer until it is skipped.
  */
 function findLeastGap(): number {
-  const [near, far] = [plainWidth(' ') / 2, plainWidth('0') / 2].sort((a, b) => a - b) as [number, number];
-  const stop = plainWidth('a') + (near + far) / 2;
+  const start = plainWidth('a');
   const probe = document.createElement('span');
-  probe.style.cssText = `position:absolute;visibility:hidden;font:${POST_SIZE}px ${POST_FONT};white-space:pre;tab-size:${stop}px`;
+  probe.style.cssText = `position:absolute;visibility:hidden;font:${POST_SIZE}px ${POST_FONT};white-space:pre`;
   probe.textContent = 'a\t';
   document.body.append(probe);
-  const skips = probe.getBoundingClientRect().width > stop + 1;
+  let skipped = 0;
+  let kept = plainWidth('0');
+  while (kept - skipped > 0.02) {
+    const gap = (skipped + kept) / 2;
+    probe.style.tabSize = `${start + gap}px`;
+    if (probe.getBoundingClientRect().width > start + gap + 1) skipped = gap;
+    else kept = gap;
+  }
   probe.remove();
-  return skips ? far : near;
+  return kept;
 }
 
 /** Width of a string that starts a line. Apart from the first tab it never touches the page. */

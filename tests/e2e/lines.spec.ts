@@ -86,13 +86,15 @@ test('tabs stop where this browser stops them', async ({ page, browserName }) =>
     const { breakLines, measureText, POST_FONT, TAB_STOP } = window.foldCore;
     let state = 7;
     const pick = (count: number) => (state = (state * 48271) % 2147483647) % count;
-    const words = ['City', 'x', 'il', '1,204', 'Orders', 'On its way', 'مدينة', '—', 'Return', 'to', 'WWW', '؟'];
+    // Cells of every width, so that many end just before a stop.
+    const print = 'Orders 1,204 il WWW returned this week وصل الطلب إلى المدينة on its way to the desk 38';
+    const cell = () => print.slice(pick(60)).slice(0, 1 + pick(12)).trim() || 'x';
     const examples: string[] = [];
     const box = document.createElement('div');
     box.style.cssText = `width:${width}px;font:14px/21px ${POST_FONT};white-space:pre-wrap;tab-size:${TAB_STOP}px;overflow-wrap:break-word;unicode-bidi:plaintext`;
     document.body.append(box);
     for (let row = 0; row < 2000; row++) {
-      const text = Array.from({ length: 2 + pick(7) }, () => words[pick(words.length)]).join('\t');
+      const text = Array.from({ length: 2 + pick(7) }, cell).join('\t');
       box.textContent = text;
       if (Math.round(box.offsetHeight / 21) !== breakLines(text, width, measureText).length) examples.push(text);
     }
