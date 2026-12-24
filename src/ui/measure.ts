@@ -21,18 +21,19 @@ function plainWidth(text: string): number {
 }
 
 /**
- * CSS lets a tab skip a stop that is closer than half a zero. Chromium does not, so the first tab
- * asks the browser, by setting one that ends 2px before a stop.
+ * A tab skips a stop that is too close: closer than half a zero, says CSS, but Chromium takes half
+ * a space. So the first tab asks the browser, by setting one whose stop lies between the two.
  */
 function findLeastGap(): number {
-  const near = plainWidth('a') + 2;
+  const [near, far] = [plainWidth(' ') / 2, plainWidth('0') / 2].sort((a, b) => a - b) as [number, number];
+  const stop = plainWidth('a') + (near + far) / 2;
   const probe = document.createElement('span');
-  probe.style.cssText = `position:absolute;visibility:hidden;font:${POST_SIZE}px ${POST_FONT};white-space:pre;tab-size:${near}px`;
+  probe.style.cssText = `position:absolute;visibility:hidden;font:${POST_SIZE}px ${POST_FONT};white-space:pre;tab-size:${stop}px`;
   probe.textContent = 'a\t';
   document.body.append(probe);
-  const skips = probe.getBoundingClientRect().width > near + 1;
+  const skips = probe.getBoundingClientRect().width > stop + 1;
   probe.remove();
-  return skips ? plainWidth('0') / 2 : 0;
+  return skips ? far : near;
 }
 
 /** Width of a string that starts a line. Apart from the first tab it never touches the page. */
@@ -43,7 +44,7 @@ export const measureText: Measure = (text) => {
   text.split('\t').forEach((cell, index) => {
     if (index > 0) {
       const gap = TAB_STOP - (width % TAB_STOP);
-      width += gap <= (leastGap ?? 0) ? gap + TAB_STOP : gap;
+      width += gap < (leastGap ?? 0) ? gap + TAB_STOP : gap;
     }
     width += plainWidth(cell);
   });

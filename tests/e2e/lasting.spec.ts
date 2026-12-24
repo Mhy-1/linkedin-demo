@@ -122,16 +122,6 @@ test('a pasted table shows every row once', async ({ page }) => {
       expected: Math.round((style('--height') - style('--top') - 54) / 21 / style('--scale')),
     };
   });
-  const { build } = await import('vite');
-  const [bundle] = (await build({ configFile: false, logLevel: 'error', build: { write: false, minify: false, lib: { entry: 'tests/e2e/core.ts', formats: ['iife'], name: 'fold' } } })) as { output: { code: string }[] }[];
-  await page.addScriptTag({ content: bundle?.output[0]?.code ?? '' });
-  console.log('TABLE', JSON.stringify(rows), JSON.stringify(await page.evaluate((lines) => {
-    const { breakLines, measureText, POST_FONT, TAB_STOP } = window.foldCore;
-    const css = `font:14px/21px ${POST_FONT};tab-size:${TAB_STOP}px;unicode-bidi:plaintext;`;
-    const wide = (text: string) => { const s = document.createElement('span'); s.style.cssText = `position:absolute;visibility:hidden;white-space:pre;${css}`; s.textContent = text; document.body.append(s); const w = s.getBoundingClientRect().width; s.remove(); return w; };
-    return lines.flatMap((text) => { const box = document.createElement('div'); box.dir = 'auto'; box.style.cssText = `position:absolute;width:356px;white-space:pre-wrap;overflow-wrap:break-word;${css}`; box.textContent = text; document.body.append(box); const drawn = box.offsetHeight / 21; box.remove(); const engine = breakLines(text, 356, measureText);
-      return drawn === engine.length ? [] : [{ text, drawn, engine: engine.map((l) => [text.slice(l.start, l.end), measureText(text.slice(l.start, l.end)), wide(text.slice(l.start, l.end))]), cells: text.split('\t').map((c) => [c, measureText(c), wide(c)]) }]; });
-  }, table)));
   expect(rows.expected).toBe(rows.drawn);
 });
 

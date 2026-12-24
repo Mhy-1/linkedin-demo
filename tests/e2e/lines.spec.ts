@@ -77,3 +77,28 @@ test('the engine breaks lines where this browser does', async ({ page, browserNa
   expect(exact.different / exact.lines, exact.examples.join('\n')).toBeLessThan(0.04);
   expect(wide.different / wide.lines, wide.examples.join('\n')).toBeLessThan(0.04);
 });
+
+test('tabs stop where this browser stops them', async ({ page, browserName }) => {
+  await page.goto('about:blank');
+  await page.addScriptTag({ content: core });
+
+  const wrong = await page.evaluate((width) => {
+    const { breakLines, measureText, POST_FONT, TAB_STOP } = window.foldCore;
+    let state = 7;
+    const pick = (count: number) => (state = (state * 48271) % 2147483647) % count;
+    const words = ['City', 'x', 'il', '1,204', 'Orders', 'On its way', 'مدينة', '—', 'Return', 'to', 'WWW', '؟'];
+    const examples: string[] = [];
+    const box = document.createElement('div');
+    box.style.cssText = `width:${width}px;font:14px/21px ${POST_FONT};white-space:pre-wrap;tab-size:${TAB_STOP}px;overflow-wrap:break-word;unicode-bidi:plaintext`;
+    document.body.append(box);
+    for (let row = 0; row < 2000; row++) {
+      const text = Array.from({ length: 2 + pick(7) }, () => words[pick(words.length)]).join('\t');
+      box.textContent = text;
+      if (Math.round(box.offsetHeight / 21) !== breakLines(text, width, measureText).length) examples.push(text);
+    }
+    return examples;
+  }, real[0] ?? 356);
+
+  console.log(`${browserName}: ${wrong.length} of 2,000 rows of a table wrap differently`);
+  expect(wrong.length, wrong.slice(0, 5).join('\n')).toBeLessThanOrEqual(browserName === 'firefox' ? 20 : 0);
+});
